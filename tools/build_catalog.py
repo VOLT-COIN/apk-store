@@ -206,7 +206,38 @@ def build(index_text, prev_entries):
         p.setdefault("website", "")
         p.setdefault("updated", "")
         ours.append(p)
+    have = {o.get("id") for o in ours}
+    for s in SEED_APPS:
+        if s["id"] not in have:
+            ours.append(dict(s))
     return ours + picked
+
+
+SEED_APPS = [
+    {
+        "id": "snake-royale",
+        "package_name": "com.eslam.wormarena",
+        "name": "Snake Royale",
+        "name_ar": "سنيك رويال",
+        "version": "2.3",
+        "version_code": 14,
+        "size_mb": 2.55,
+        "sha": "289a820646ed7409baf7c995daf04de1ad1b91c9fbbec05630e9771fe18773e2",
+        "apk_url": "https://novastore-app.pages.dev/apks/WormArena3D-2.3.apk",
+        "icon_url": "https://novastore-app.pages.dev/icons/snake-royale.png",
+        "category": "games",
+        "featured": True,
+        "developer": "Eslam Sherif",
+        "summary": "لعبة ثعبان ثلاثية الأبعاد مع متعدد لاعبين عبر الإنترنت",
+        "desc_ar": "سنيك رويال: العب مع أصدقاءك أو ضدهم في عالم ثلاثي الأبعاد. المميزات: متجر الأشكال، معززات القوة، غرف خاصة، لعب جماعي عبر الإنترنت.",
+        "screenshots": [],
+        "license": "",
+        "source_url": "",
+        "website": "https://eslamsherif.itch.io/worm-arena-3d",
+        "min_sdk": 21,
+        "updated": "2026-11-28",
+    },
+]
 
 
 def main():
