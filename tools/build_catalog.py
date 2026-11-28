@@ -206,10 +206,9 @@ def build(index_text, prev_entries):
         p.setdefault("website", "")
         p.setdefault("updated", "")
         ours.append(p)
-    have = {o.get("id") for o in ours}
-    for s in SEED_APPS:
-        if s["id"] not in have:
-            ours.append(dict(s))
+    seed_ids = {s["id"] for s in SEED_APPS}
+    ours = [o for o in ours if o.get("id") not in seed_ids]
+    ours.extend(dict(s) for s in SEED_APPS)
     return ours + picked
 
 
