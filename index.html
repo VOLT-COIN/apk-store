@@ -141,7 +141,7 @@ footer a{color:var(--ac)}
     if(a.icon_url && /^(https:|data:image)/.test(a.icon_url)) return '<img src="'+esc(a.icon_url)+'" alt="" loading="lazy">';
     return '<img alt="" src="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#243"/>') +'">';
   }
-  function catName(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i].name; return id||'تطبيق' }
+  function catName(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i].name; var ex={apps:'تطبيقات'}; return ex[id]||id||'تطبيق' }
 
   function normalize(d){
     CATS = d.categories || [{id:'apps',name:'تطبيقات'},{id:'games',name:'ألعاب'}];
